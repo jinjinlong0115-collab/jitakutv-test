@@ -1,0 +1,389 @@
+/* ══════════════════════════════════════════════════════════════════
+   app.html 下部（ヒーローより下）専用スタイル — 2026-11-22 リデザイン
+   このファイルは app.html だけが読み込む。
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 共通の小見出し ─────────────────────────────── */
+.ap-kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:clamp(14px,1.35vw,16px);font-weight:800;letter-spacing:.16em;color:#a97f38;text-transform:none;margin:0;
+}
+.ap-kicker::before{content:"";width:clamp(34px,3vw,44px);height:2px;border-radius:2px;background:#d9a86a}
+.ap-h2{
+  margin:12px 0 0;font-family:var(--serif);font-weight:500;
+  font-size:clamp(24px,2.6vw,34px);line-height:1.45;letter-spacing:.01em;color:var(--navy);
+}
+.ap-lead{margin:12px 0 0;color:#59636f;font-size:14.5px;line-height:1.9;max-width:46em}
+
+/* ── 1. 機能 ─────────────────────────────────────── */
+.appf{padding:66px 0 10px}
+.appf-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;
+}
+.appf-card{
+  position:relative;background:#fff;border:1px solid #e9e4d9;border-radius:18px;
+  padding:24px 22px 22px;box-shadow:0 18px 34px -30px rgba(19,35,63,.45);
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.appf-card:hover{transform:translateY(-2px);box-shadow:0 22px 40px -30px rgba(19,35,63,.5);border-color:#dcd4c4}
+.appf-ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:14px;background:#eaf1fb;color:#2c5f9e;flex:none;
+}
+.appf-ico svg{width:26px;height:26px}
+.appf-card h3{margin:16px 0 0;font-size:16px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.appf-card p{margin:8px 0 0;font-size:13px;line-height:1.85;color:#5b6472}
+
+/* キャスト帯 */
+.appf-cast{
+  margin-top:18px;background:var(--navy);border-radius:18px;padding:22px 26px;
+  display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  background-image:radial-gradient(120% 140% at 100% 0%,rgba(92,146,222,.28),transparent 62%);
+}
+.appf-cast-head{display:flex;align-items:center;gap:14px;min-width:260px;flex:1}
+.appf-cast .appf-ico{background:rgba(255,255,255,.12);color:#cfe0f8}
+.appf-cast b{display:block;color:#fff;font-size:15.5px;font-weight:800}
+.appf-cast span{display:block;color:#a8bad2;font-size:12.5px;margin-top:4px;line-height:1.7}
+.appf-steps{display:flex;gap:10px;margin:0;padding:0;list-style:none;flex-wrap:wrap;counter-reset:s}
+.appf-steps li{
+  counter-increment:s;position:relative;display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:#dfe8f5;font-size:12.5px;line-height:1.4;padding:9px 14px 9px 10px;border-radius:999px;
+}
+.appf-steps li::before{
+  content:counter(s);display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:#fff;color:var(--navy);
+  font-size:11px;font-weight:800;flex:none;
+}
+
+/* ── 2. 視聴シーン ───────────────────────────────── */
+.aps{padding:70px 0 0}
+.aps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.aps-card{
+  display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch;
+  background:#fff;border:1px solid #e9e4d9;border-radius:20px;overflow:hidden;
+  box-shadow:0 20px 40px -34px rgba(19,35,63,.5);
+}
+.aps-media{position:relative;background:#e8edf4}
+.aps-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.aps-body{padding:26px 26px 24px;display:flex;flex-direction:column;justify-content:center}
+.aps-body h3{margin:0;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--navy);line-height:1.4}
+.aps-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.aps-list li{position:relative;padding-left:20px;font-size:13px;line-height:1.7;color:#5b6472}
+.aps-list li::before{
+  content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;
+  background:#cfe0f8;box-shadow:inset 0 0 0 2px #3f74b5;
+}
+
+/* 各セクションをチュートリアルカードと同じ「大きな枠」で包む */
+.ap-frame,
+.aps-panel{
+  padding:clamp(20px,2.4vw,32px) clamp(20px,2.6vw,34px) clamp(18px,2.2vw,28px);
+  border:1px solid #dbe9f8;border-radius:24px;
+  background:linear-gradient(180deg,#fbfdff 0%,#f2f8ff 52%,#e9f3fe 100%);
+}
+.aps-panel .aps-scenes{margin-top:clamp(18px,2vw,26px)}
+@media(max-width:860px){
+  .ap-frame,.aps-panel{
+    padding:20px 16px 18px;border-radius:18px;
+  }
+}
+
+/* 和風の題簽（タイトルスリップ）— 上下の金罫線のみ */
+.aps-scenes{margin-top:30px}
+.aps-legend{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.6vw,26px);margin:0 0 10px;padding:0;
+  align-items:stretch;
+}
+.aps-legend-item{display:flex;justify-content:center;align-items:stretch}
+.aps-legend-chip{
+  position:relative;box-sizing:border-box;
+  width:auto;max-width:min(100%,320px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:13px 20px;                 /* 罫線と文字の間に 12px 以上 */
+  background:none;
+  text-align:center;
+  /* 上下の罫線だけ（角を作らない）— サイト共通のゴールド */
+  border:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
+  box-shadow:none;
+}
+.aps-legend-chip::before,.aps-legend-chip::after{content:none}
+.aps-legend-lead{
+  margin:0 0 5px;font-family:inherit;
+  font-size:13px;line-height:1.6;font-weight:400;color:var(--muted);letter-spacing:.02em;
+}
+.aps-legend-main{
+  margin:0;font-family:var(--serif);white-space:nowrap;
+  font-size:18px;line-height:1.55;font-weight:600;color:var(--navy);letter-spacing:.01em;
+}
+.aps-banner{margin:0}
+.aps-banner img{display:block;width:100%;height:auto;border-radius:20px;
+  box-shadow:0 26px 52px -42px rgba(19,35,63,.55)}
+
+@media(max-width:860px){
+  .aps-legend{gap:6px;margin-bottom:8px}
+  .aps-legend-chip{max-width:none;padding:10px 8px;min-height:0}
+  .aps-legend-lead{font-size:11px;margin-bottom:4px;line-height:1.5}
+  .aps-legend-main{font-size:13px;white-space:normal;line-height:1.45}
+  .aps-banner{margin-top:0}
+  .aps-banner img{border-radius:14px}
+}
+
+/* ── 3. 料金（COSPA TV の構成を参考に再設計） ─────────── */
+.app2{padding:74px 0 0}
+.app2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px;align-items:stretch}
+.app2-card{
+  position:relative;background:#fff;border:1px solid #e7e1d4;border-radius:20px;
+  padding:26px 26px 22px;box-shadow:0 22px 44px -38px rgba(19,35,63,.55);
+  display:flex;flex-direction:column;
+}
+.app2-card--rec{border:1.5px solid #e0722f;box-shadow:0 26px 50px -34px rgba(224,114,47,.42)}
+.app2-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:#e0722f;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;
+  padding:6px 16px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 8px 18px -10px rgba(224,114,47,.9);
+}
+.app2-term{margin:0;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--navy)}
+.app2-price{display:flex;align-items:baseline;gap:6px;margin:14px 0 0;line-height:1}
+.app2-price b{
+  font-size:clamp(38px,4vw,52px);font-weight:800;letter-spacing:-.02em;color:var(--navy);
+  font-feature-settings:"tnum";
+}
+.app2-unit{font-size:15px;font-weight:800;color:#3b4757;letter-spacing:.02em}
+.app2-unit i{font-style:normal;font-weight:700;font-size:13px;color:#6b7480;margin-left:1px}
+.app2-lump{margin:10px 0 0;font-size:12.5px;color:#7d8695}
+
+.app2-info{
+  display:flex;gap:11px;margin:20px 0 0;padding:14px 15px;border-radius:12px;
+  background:#f3f6fb;border:1px solid #e6ecf6;
+}
+.app2-info--rec{background:#fdf4ec;border-color:#f6e0cc}
+.app2-info-ico{flex:none;color:#3f74b5;margin-top:1px}
+.app2-info--rec .app2-info-ico{color:#d9631f}
+.app2-info-ico svg{width:18px;height:18px;display:block}
+.app2-info b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.app2-info span{display:block;margin-top:4px;font-size:12px;line-height:1.75;color:#5b6675}
+
+.app2-btn{width:100%;justify-content:center;margin:22px 0 0}
+.app2-meta{margin:auto 0 0;padding-top:16px;border-top:1px solid #efeade}
+.app2-total{
+  display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:800;color:#2f6b34;
+}
+.app2-total svg{width:14px;height:14px;color:#3f9a48;flex:none}
+.app2-ch{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0}
+.app2-ch li{position:relative;padding-left:15px;font-size:12px;font-weight:700;color:#5b6675}
+.app2-ch li::before{
+  content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:#cbd6e6;
+}
+
+.app2-pay{
+  margin-top:22px;padding:16px 20px;border-radius:14px;background:#fbf7ef;border:1px dashed #e3d6bd;
+  display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;
+}
+.app2-pay-head{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;color:#8a7a5c;white-space:nowrap}
+.app2-pay ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0}
+.app2-pay li{position:relative;padding-left:13px;font-size:12.5px;color:#6d6355}
+.app2-pay li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:#d9a86a}
+
+/* ── 4. 対応地域 ─────────────────────────────────── */
+.apr{margin-top:74px;background:#fbfaf7;border-top:1px solid #ece8df;border-bottom:1px solid #ece8df;padding:46px 0}
+.apr-in{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.apr-head{flex:none}
+.apr-head .ap-h2{font-size:clamp(20px,2vw,26px);margin-top:10px}
+.apr-list{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0}
+.apr-list li{
+  background:#fff;border:1px solid #e6e2d8;border-radius:999px;
+  padding:8px 16px;font-size:13px;font-weight:700;color:#3d4756;
+}
+.apr-note{margin:18px 0 0;font-size:12.5px;line-height:1.8;color:#7a7263}
+
+/* ── 5. サポート ─────────────────────────────────── */
+.apsup{padding:72px 0 84px}
+.apsup-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:40px;align-items:start}
+.apsup-head{position:sticky;top:calc(var(--hdr-fs) * 5.3793 + 26px)}
+.apsup-head .ap-h2{margin-top:12px}
+.apsup-head p.ap-lead{margin-top:10px}
+.apsup-contact{display:grid;gap:12px;margin-top:24px}
+.apsup-box{background:#fff;border:1px solid #e9e4d9;border-radius:16px;padding:18px 20px}
+.apsup-box b{display:block;font-size:14px;color:var(--navy)}
+.apsup-box span{display:block;font-size:12px;color:#7b8492;margin-top:4px}
+.apsup-box a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;margin-right:14px;font-size:12.5px;font-weight:700;color:#2c5f9e;text-decoration:none}
+.apsup-box a:hover{text-decoration:underline;text-underline-offset:3px}
+
+.apsup-faq{display:grid;gap:10px}
+.apsup-faq details{
+  background:#fff;border:1px solid #e9e4d9;border-radius:14px;overflow:hidden;
+  transition:border-color .18s,box-shadow .18s;
+}
+.apsup-faq details[open]{border-color:#d8cfbd;box-shadow:0 16px 30px -30px rgba(19,35,63,.55)}
+.apsup-faq summary{
+  position:relative;list-style:none;cursor:pointer;
+  padding:17px 52px 17px 20px;font-size:14px;font-weight:700;color:var(--navy);line-height:1.6;
+}
+.apsup-faq summary::-webkit-details-marker{display:none}
+.apsup-faq summary::after{
+  content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;
+  border-right:2px solid #9a8f7c;border-bottom:2px solid #9a8f7c;
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s;
+}
+.apsup-faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.apsup-faq summary:hover{background:#fcfaf5}
+.apsup-faq .apsup-a{padding:0 20px 20px;font-size:13px;line-height:1.9;color:#4f5967}
+.apsup-faq .apsup-a p{margin:0 0 10px}
+.apsup-faq .apsup-a p:last-child{margin-bottom:0}
+.apsup-faq .next{
+  margin-top:12px;padding-top:12px;border-top:1px dashed #e8e2d4;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;
+}
+.apsup-faq .next b{color:#8a7a5c;font-size:11.5px;letter-spacing:.06em}
+.apsup-faq .next a{color:#2c5f9e;font-weight:700;text-decoration:none}
+.apsup-faq .next a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ── レスポンシブ ─────────────────────────────────── */
+@media(max-width:1100px){
+  .appf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aps-card{grid-template-columns:34% minmax(0,1fr)}
+  .apsup-grid{grid-template-columns:1fr;gap:26px}
+  .apsup-head{position:static}
+  .apsup-contact{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .aps-grid,.app2-grid{grid-template-columns:1fr}
+  .aps-card{grid-template-columns:38% minmax(0,1fr)}
+  .appf-cast{padding:20px}
+}
+@media(max-width:640px){
+  .appf{padding:46px 0 6px}
+  .aps,.app2{padding-top:52px}
+  .apr{margin-top:52px;padding:36px 0}
+  .apsup{padding:52px 0 60px}
+  .appf-grid{grid-template-columns:1fr;gap:12px}
+  .appf-card{padding:20px 18px}
+  .appf-cast{flex-direction:column;align-items:flex-start;gap:16px}
+  .aps-card{grid-template-columns:1fr}
+  .aps-media{position:relative;aspect-ratio:16/10}
+  .aps-media img{position:absolute}
+  .aps-body{padding:20px 18px 22px}
+  .app2-card{padding:22px 18px 20px}
+  .app2-price b{font-size:40px}
+  .app2-pay{padding:14px 16px;gap:8px 14px}
+  .apsup-contact{grid-template-columns:1fr}
+  .apsup-faq summary{font-size:13.5px;padding:15px 46px 15px 16px}
+  .apsup-faq .apsup-a{padding:0 16px 18px}
+}
+
+/* ── セクション間の余白を統一（2026-11-26）───────────── */
+/* 上のカード同士の間隔（.ahv2-wrap の gap）とまったく同じ式にする */
+.aps,.app2,.apr,.apsup{padding:clamp(14px,1.4vw,20px) 0 0}
+.apr{margin-top:0;background:none;border-top:0;border-bottom:0}
+.apsup{padding-bottom:48px}
+@media(max-width:860px){
+  .apsup{padding-bottom:36px}
+}
+
+/* 下部セクションのコンテナ幅をヒーロー側（1180px）に揃える */
+.aps>.wrap,.app2>.wrap,.apr>.wrap,.apsup>.wrap{width:min(1180px,100% - 48px);max-width:none;margin-inline:auto}
+@media(max-width:600px){
+  .aps>.wrap,.app2>.wrap,.apr>.wrap,.apsup>.wrap{width:min(100% - 32px,1440px)}
+}
+
+/* ヒーロー下の余白は次セクションの padding に任せる（カード間隔を 1 つの式に集約） */
+.ahv2{padding-bottom:0}
+
+/* サポート：右のQ&A列を下げて、左の見出しと段差をつける */
+.apsup-faq{margin-top:clamp(24px,3.2vw,56px)}
+@media(max-width:860px){.apsup-faq{margin-top:20px}}
+
+/* チュートリアルカードの見出しにも小見出し（キッカー）を付ける */
+.ahv2-demo-head .ap-kicker{margin:0 0 8px}
+.ahv2-demo-head h2{margin-top:0}
+
+
+/* ── 「TV BOX に込み」表記（2026-11-26） ── */
+.ahv2-included{
+  margin:14px 0 0;padding:10px 14px;border-radius:10px;
+  background:rgba(207,90,38,.08);border:1px solid rgba(207,90,38,.22);
+  font-size:13.5px;font-weight:700;color:#8a3a12;line-height:1.6;
+}
+.ap-inc{
+  list-style:none;margin:22px 0 0;padding:0;
+  display:grid;gap:0;border-top:1px solid var(--line);
+}
+.ap-inc li{
+  display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.ap-inc b{color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.02em}
+.ap-inc span{font-size:14.5px;line-height:1.8;color:#3c4757}
+.ap-inc-cta{margin-top:24px}
+@media (max-width:600px){
+  .ap-inc li{grid-template-columns:1fr;gap:4px}
+  .ahv2-included{font-size:13px}
+}
+
+
+/* 追加料金 0円 を強調 */
+.ap-inc li.ap-inc-free span{
+  font-family:var(--serif);
+  font-size:clamp(30px,3.4vw,44px);
+  font-weight:700;line-height:1.05;color:var(--orange);
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+.ap-inc li.ap-inc-free{padding-top:10px;padding-bottom:10px}
+@media (max-width:600px){
+  .ap-inc li.ap-inc-free span{font-size:34px}
+}
+
+
+.ahv2-dl-item{
+  display:inline-flex;align-items:center;gap:10px;
+  width:max-content;max-width:100%;
+  padding:2px 0;text-decoration:none;
+  font-size:14.5px;font-weight:600;color:#3f3f3f;
+  transition:color .16s ease,transform .16s ease;
+}
+.ahv2-dl-item svg{width:22px;height:22px;flex:none}
+.ahv2-dl-item:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){
+  .ahv2-dl-item:hover{transform:translateY(-1px)}
+}
+@media (max-width:600px){
+  
+  .ahv2-dl-item{font-size:13.5px}
+  .ahv2-dl-item svg{width:21px;height:21px}
+}
+
+
+
+
+@media (hover:hover){
+  
+}
+@media (max-width:600px){
+  
+  
+  
+}
+
+
+/* ── ヒーロー内：公式ストアバッジ（Apple / Google の日本語版画像） ── */
+.ahv2-dl{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;
+}
+.ahv2-dl-store{
+  display:inline-block;line-height:0;border-radius:9px;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.ahv2-dl-store img{
+  display:block;height:52px;width:158px;border-radius:9px;
+  object-fit:fill;   /* 2枚を完全に同じ寸法に揃える */
+}
+@media (hover:hover){
+  .ahv2-dl-store:hover{transform:translateY(-2px);box-shadow:0 14px 24px -16px rgba(19,35,63,.8)}
+}
+@media (max-width:600px){
+  .ahv2-dl{gap:9px}
+  .ahv2-dl-store img{height:44px;width:134px;border-radius:8px}
+}

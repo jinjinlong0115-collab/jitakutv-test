@@ -1,0 +1,22 @@
+{
+  "name": "JitakuTV香港",
+  "short_name": "JitakuTV",
+  "description": "香港で日本のテレビを。地上波・BS・CS 全66チャンネル。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#13233f",
+  "icons": [
+    { "src": "assets/img/pwa-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/pwa-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/pwa-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "チャンネル", "url": "./channels.html" },
+    { "name": "料金プラン", "url": "./plan.html" },
+    { "name": "お問い合わせ", "url": "./contact.html" }
+  ]
+}

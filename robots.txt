@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /admin
+Disallow: /*.py$
+Disallow: /*.ps1$
+Sitemap: https://mathematics-showers-insured-webpage.trycloudflare.com/sitemap.xml

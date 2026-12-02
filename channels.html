@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チャンネル一覧｜JitakuTV香港</title>
+<meta name="description" content="地上波15・BS21・CS30、合計66チャンネル。チャンネル名で検索、放送区分で絞り込みができます。">
+<meta name="theme-color" content="#13233f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/pwa-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JitakuTV">
+<link rel="icon" href="assets/img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JitakuTV香港">
+<meta property="og:title" content="チャンネル一覧｜JitakuTV香港">
+<meta property="og:description" content="地上波15・BS21・CS30、合計66チャンネル。チャンネル名で検索、放送区分で絞り込みができます。">
+<meta property="og:image" content="assets/img/hero_living-1600.webp">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "JitakuTV香港", "description": "香港を中心にアジア各国で日本のテレビを視聴できるサービス。地上波・BS・CS 全66チャンネル。", "email": "hk@bbmax.net", "address": {"@type": "PostalAddress", "streetAddress": "67 Mody Rd, Tsim Sha Tsui, Hong Kong Peninsula Centre L82 B1", "addressCountry": "HK"}, "areaServed": ["HK", "KR", "TW", "SG", "MY", "TH", "VN", "ID", "PH", "IN"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "JitakuTV 香港（自宅TV）", "serviceType": "日本のテレビ放送の視聴サービス", "provider": {"@type": "Organization", "name": "JitakuTV香港", "email": "hk@bbmax.net"}, "areaServed": "HK", "offers": [{"@type": "Offer", "name": "Aプラン（36ch）", "price": "280", "priceCurrency": "HKD", "description": "地上波15ch＋BS21ch／見逃し4週間／TV Box レンタル込"}, {"@type": "Offer", "name": "Bプラン（66ch）", "price": "380", "priceCurrency": "HKD", "description": "地上波15ch＋BS21ch＋CS30ch／見逃し4週間／TV Box レンタル込"}]}</script>
+<link rel="stylesheet" href="assets/style.css?v=20261127m6">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="JitakuTV香港 ホーム">
+      <img src="assets/img/logo_nav.svg" width="228" height="30" alt="JitakuTV香港" fetchpriority="high" decoding="async">
+    </a>
+    <nav class="nav" id="gnav" aria-label="メインメニュー">
+<a href="about.html" class="">TVbox</a>      <a href="channels.html" class="on" aria-current="page">チャンネル</a>
+      <a href="plan.html">料金プラン</a>
+      <a href="campaign.html" class="">キャンペーン</a>
+      <a class="nav-drop-btn nav-trial-link" href="contact.html?kind=TV Box 無料体験のご依頼">1週間無料体験</a>
+      <a href="faq.html" class="">よくあるご質問</a>
+      
+      <div class="nav-util">
+        <a href="index.html">ホーム</a>
+        <a href="mailto:hk@bbmax.net">メール：hk@bbmax.net</a>
+        <a href="sns.html">WhatsApp / LINE で相談</a>
+        <a href="contact.html">お問い合わせフォーム</a>
+      </div>
+    </nav>
+    <a class="hdr-search" href="search.html" aria-label="サイト内検索" title="サイト内検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a>
+    <a class="btn btn--ghost btn--sm hdr-cta" href="contact.html">お問い合わせ</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">
+      <i aria-hidden="true"></i>メニュー
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="phead js-mob-anchor">
+  <div class="wrap">
+    <div class="phead-top">
+      <h1>チャンネル一覧</h1>
+      <span class="phead-dev">TV BOX・アプリ 共通</span>
+    </div>
+    <p>地上波15・BS21・CS30、合計66チャンネル。チャンネル名で検索するか、放送区分で絞り込めます。</p>
+  </div>
+</section>
+
+
+<section class="sec">
+  <div class="wrap">
+    <div class="chan-tools" id="chan-tools">
+      <div>
+        <label for="chan-q" class="sr">チャンネル名で検索</label>
+        <input class="chan-search" id="chan-q" type="search" placeholder="チャンネル名で検索（例：WOWOW）">
+      </div>
+      <div class="chan-cats" role="group" aria-label="放送区分で絞り込む">
+        <button type="button" class="on" data-cat="all">すべて</button>
+        <button type="button" data-cat="ter">地上波</button>
+        <button type="button" data-cat="bs">BS</button>
+        <button type="button" data-cat="cs">CS</button>
+      </div>
+      <div class="chan-status">
+        <span id="chan-count">全66チャンネル</span>
+        <button type="button" class="clear" id="chan-clear">検索条件をクリア</button>
+      </div>
+    </div>
+
+    <div class="chan-groups">
+      <div class="chan-group">
+        <h3>地上波 <small>15チャンネル・A／Bプラン</small></h3>
+        <ul class="chips"><li data-name="NHK総合（東京）" data-cat="ter" data-plan="AB">NHK総合（東京）</li><li data-name="NHK Eテレ" data-cat="ter" data-plan="AB">NHK Eテレ</li><li data-name="日本テレビ" data-cat="ter" data-plan="AB">日本テレビ</li><li data-name="テレビ朝日" data-cat="ter" data-plan="AB">テレビ朝日</li><li data-name="TBSテレビ" data-cat="ter" data-plan="AB">TBSテレビ</li><li data-name="テレビ東京" data-cat="ter" data-plan="AB">テレビ東京</li><li data-name="フジテレビ" data-cat="ter" data-plan="AB">フジテレビ</li><li data-name="TOKYO MX" data-cat="ter" data-plan="AB">TOKYO MX</li><li data-name="NHK総合（大阪）" data-cat="ter" data-plan="AB">NHK総合（大阪）</li><li data-name="読売テレビ" data-cat="ter" data-plan="AB">読売テレビ</li><li data-name="毎日放送" data-cat="ter" data-plan="AB">毎日放送</li><li data-name="朝日放送" data-cat="ter" data-plan="AB">朝日放送</li><li data-name="関西テレビ（カンテレ）" data-cat="ter" data-plan="AB">関西テレビ（カンテレ）</li><li data-name="テレビ大阪" data-cat="ter" data-plan="AB">テレビ大阪</li><li data-name="サンテレビ" data-cat="ter" data-plan="AB">サンテレビ</li></ul>
+      </div>
+      <div class="chan-group">
+        <h3>BS <small>21チャンネル・A／Bプラン</small></h3>
+        <ul class="chips"><li data-name="NHK BS" data-cat="bs" data-plan="AB">NHK BS</li><li data-name="NHK BSプレミアム4K" data-cat="bs" data-plan="AB">NHK BSプレミアム4K</li><li data-name="BS日テレ" data-cat="bs" data-plan="AB">BS日テレ</li><li data-name="BS朝日" data-cat="bs" data-plan="AB">BS朝日</li><li data-name="BS-TBS" data-cat="bs" data-plan="AB">BS-TBS</li><li data-name="BSテレ東" data-cat="bs" data-plan="AB">BSテレ東</li><li data-name="BSフジ" data-cat="bs" data-plan="AB">BSフジ</li><li data-name="WOWOWプライム" data-cat="bs" data-plan="AB">WOWOWプライム</li><li data-name="WOWOWライブ" data-cat="bs" data-plan="AB">WOWOWライブ</li><li data-name="WOWOWシネマ" data-cat="bs" data-plan="AB">WOWOWシネマ</li><li data-name="BS10 スターチャンネル" data-cat="bs" data-plan="AB">BS10 スターチャンネル</li><li data-name="グリーンチャンネル" data-cat="bs" data-plan="AB">グリーンチャンネル</li><li data-name="BSアニマックス" data-cat="bs" data-plan="AB">BSアニマックス</li><li data-name="J SPORTS 1" data-cat="bs" data-plan="AB">J SPORTS 1</li><li data-name="J SPORTS 2" data-cat="bs" data-plan="AB">J SPORTS 2</li><li data-name="J SPORTS 3" data-cat="bs" data-plan="AB">J SPORTS 3</li><li data-name="J SPORTS 4" data-cat="bs" data-plan="AB">J SPORTS 4</li><li data-name="日本映画専門チャンネル" data-cat="bs" data-plan="AB">日本映画専門チャンネル</li><li data-name="BS釣りビジョン" data-cat="bs" data-plan="AB">BS釣りビジョン</li><li data-name="ディズニー・チャンネル" data-cat="bs" data-plan="AB">ディズニー・チャンネル</li><li data-name="J:COM BS" data-cat="bs" data-plan="AB">J:COM BS</li></ul>
+      </div>
+      <div class="chan-group">
+        <h3>CS <small>30チャンネル・Bプランのみ</small></h3>
+        <ul class="chips"><li data-name="衛星劇場" data-cat="cs" data-plan="B">衛星劇場</li><li data-name="ムービープラス HD" data-cat="cs" data-plan="B">ムービープラス HD</li><li data-name="スカイA スポーツ+" data-cat="cs" data-plan="B">スカイA スポーツ+</li><li data-name="GAORA SPORTS" data-cat="cs" data-plan="B">GAORA SPORTS</li><li data-name="日テレG+" data-cat="cs" data-plan="B">日テレG+</li><li data-name="ゴルフネットワーク" data-cat="cs" data-plan="B">ゴルフネットワーク</li><li data-name="時代劇専門チャンネル" data-cat="cs" data-plan="B">時代劇専門チャンネル</li><li data-name="ファミリー劇場 HD" data-cat="cs" data-plan="B">ファミリー劇場 HD</li><li data-name="ホームドラマチャンネル" data-cat="cs" data-plan="B">ホームドラマチャンネル</li><li data-name="MONDO TV" data-cat="cs" data-plan="B">MONDO TV</li><li data-name="フジテレビNEXT" data-cat="cs" data-plan="B">フジテレビNEXT</li><li data-name="LaLa TV" data-cat="cs" data-plan="B">LaLa TV</li><li data-name="Music Japan TV" data-cat="cs" data-plan="B">Music Japan TV</li><li data-name="スペースシャワーTV" data-cat="cs" data-plan="B">スペースシャワーTV</li><li data-name="MTV" data-cat="cs" data-plan="B">MTV</li><li data-name="歌謡ポップスチャンネル" data-cat="cs" data-plan="B">歌謡ポップスチャンネル</li><li data-name="キッズステーション" data-cat="cs" data-plan="B">キッズステーション</li><li data-name="カートゥーン ネットワーク" data-cat="cs" data-plan="B">カートゥーン ネットワーク</li><li data-name="ディズニージュニア" data-cat="cs" data-plan="B">ディズニージュニア</li><li data-name="ディスカバリーチャンネル" data-cat="cs" data-plan="B">ディスカバリーチャンネル</li><li data-name="アニマルプラネット" data-cat="cs" data-plan="B">アニマルプラネット</li><li data-name="ヒストリーチャンネル" data-cat="cs" data-plan="B">ヒストリーチャンネル</li><li data-name="ナショナル ジオグラフィック" data-cat="cs" data-plan="B">ナショナル ジオグラフィック</li><li data-name="TBSニュースバード" data-cat="cs" data-plan="B">TBSニュースバード</li><li data-name="TAKARAZUKA SKY STAGE（宝塚歌劇）" data-cat="cs" data-plan="B">TAKARAZUKA SKY STAGE（宝塚歌劇）</li><li data-name="東映チャンネル" data-cat="cs" data-plan="B">東映チャンネル</li><li data-name="CNNj" data-cat="cs" data-plan="B">CNNj</li><li data-name="BBC WORLD NEWS" data-cat="cs" data-plan="B">BBC WORLD NEWS</li><li data-name="旅チャンネル" data-cat="cs" data-plan="B">旅チャンネル</li><li data-name="チャンネル銀河" data-cat="cs" data-plan="B">チャンネル銀河</li></ul>
+      </div>
+    </div>
+
+    <ul class="chan-list" id="chan-list" aria-live="polite"></ul>
+    <p class="chan-empty" id="chan-empty">一致するチャンネルがありません。別のキーワードでお試しください。</p>
+
+    <p style="margin:24px 0 0;font-size:12.5px;color:var(--muted)">
+      ※ チャンネル数・ラインナップは予告なく変更になる場合があります。一部の番組は権利の都合により視聴できない場合があります。
+    </p>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+  <div class="wrap">
+    <div class="payt-wrap">
+      <table class="payt">
+        <thead><tr><th>放送区分</th><th>Aプラン（36ch）</th><th>Bプラン（66ch）</th></tr></thead>
+        <tbody>
+          <tr><td>地上波（15ch）</td><td class="ok">○</td><td class="ok">○</td></tr>
+          <tr><td>BS（21ch）</td><td class="ok">○</td><td class="ok">○</td></tr>
+          <tr><td>CS（30ch）</td><td class="no">—</td><td class="ok">○</td></tr>
+          <tr><th>合計</th><td><b>36ch</b></td><td><b>66ch</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <img width="330" height="73" src="assets/img/logo_word_white.png" alt="JitakuTV香港" loading="lazy" decoding="async">
+      <p style="color:#93a1b8;font-size:12.5px">海外で日本のテレビを。<br>
+        地上波・BS・CS 全66チャンネルを、ご自宅のテレビでも、スマホ・タブレットでも。</p>
+    </div>
+    <div>
+      <h4>メニュー</h4>
+      <p><a href="about.html">サービス</a></p>
+      <p><a href="plan.html">料金プラン</a></p>
+      <p><a href="channels.html">チャンネル</a>
+      <a href="app.html" class="">アプリの使い方</a></p>
+      <p><a href="flow.html">ご利用の流れ</a></p>
+      <p><a href="faq.html">よくあるご質問</a></p>
+      <p><a href="app.html">アプリの使い方</a></p>
+      <p><a href="campaign.html">キャンペーン</a></p>
+    </div>
+    <div>
+      <h4>お問い合わせ</h4>
+      <p><a href="mailto:hk@bbmax.net">hk@bbmax.net</a></p>
+      <p><a href="sns.html">WhatsApp / LINE</a></p>
+      <p><a href="contact.html">お問い合わせフォーム</a></p>
+      <p><a href="privacy.html">プライバシーポリシー</a></p>
+      <p><a href="app-terms.html">nlink-v 利用規約</a></p>
+    </div>
+    <div>
+      <h4>所在地</h4>
+      <p>67 Mody Rd, Tsim Sha Tsui, Hong Kong Peninsula Centre L82 B1</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=67%20Mody%20Rd%2C%20Tsim%20Sha%20Tsui%2C%20Hong%20Kong%20Peninsula%20Centre%20L82%20B1" target="_blank" rel="noopener">Google Maps で見る</a></p>
+      <p style="color:#93a1b8;font-size:12px">運営：BBMAX Group</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-btm">
+      <span>Copyright © 2026 JitakuTV香港. All rights reserved.</span>
+      <span>日本国内ではご利用いただけません。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mob" id="mob" role="navigation" aria-label="クイック操作"><a class="m1" href="plan.html">料金プラン</a><a class="m2" href="contact.html">お申し込み・相談</a></div>
+<script src="assets/site.js?v=20261127r2P1X1Z" defer></script>
+</body>
+</html>
