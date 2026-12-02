@@ -4,4 +4,4 @@ Disallow: /data/
 Disallow: /admin
 Disallow: /*.py$
 Disallow: /*.ps1$
-Sitemap: https://mathematics-showers-insured-webpage.trycloudflare.com/sitemap.xml
+Sitemap: https://jitakutvhk.pages.dev/sitemap.xml
