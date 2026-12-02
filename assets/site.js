@@ -443,7 +443,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            access_key: 'd5bc38b7-ebd7-4598-a751-15080380f430',
+            access_key: '76855a13-5469-4dcf-84c9-0e662b588626',
             subject: '【JitakuTV香港】お問い合わせ：' + (data.kind || '種別未選択') + '（' + (data.name || '') + '）',
             from_name: 'JitakuTV香港 サイトフォーム',
             replyto: data.email || '',
