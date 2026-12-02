@@ -435,27 +435,38 @@
       kind: document.getElementById('f-kind').value,
       message: (planField.value ? '【ご希望プラン】' + planField.value + '\n' : '') + document.getElementById('f-msg').value.trim()
     };
-    /* ── Web3Forms（バックアップ送信。このAPIはブラウザ送信のみ許可） ── */
-    var w3 = { ok: false, p: null };
-    try {
-      if (!data.website) {
-        w3.p = fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: '76855a13-5469-4dcf-84c9-0e662b588626',
-            subject: '【JitakuTV香港】お問い合わせ：' + (data.kind || '種別未選択') + '（' + (data.name || '') + '）',
-            from_name: 'JitakuTV香港 サイトフォーム',
-            replyto: data.email || '',
-            name: data.name, kana: data.kana, email: data.email,
-            phone: data.phone, address: data.address,
-            kind: data.kind, message: data.message
-          })
-        }).then(function (r) { return r.json(); })
-          .then(function (j) { w3.ok = !!(j && j.success); })
-          .catch(function () { });
+    /* ── 送信手段：サーバー(/api/contact)を優先し、不遡時のみ Web3Forms に切り替える ── */
+    function sendViaWeb3() {
+      if (data.website) return Promise.resolve(true);   /* スパム対策（ダミー欄に入力あり）*/
+      return fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '76855a13-5469-4dcf-84c9-0e662b588626',
+          subject: '【JitakuTV香港】お問い合わせ：' + (data.kind || '種別未選択') + '（' + (data.name || '') + '）',
+          from_name: 'JitakuTV香港 サイトフォーム',
+          replyto: data.email || '',
+          name: data.name, kana: data.kana, email: data.email,
+          phone: data.phone, address: data.address,
+          kind: data.kind, message: data.message
+        })
+      }).then(function (r) { return r.json(); })
+        .then(function (j) { return !!(j && j.success); })
+        .catch(function () { return false; });
+    }
+
+    function finish(ok, errText) {
+      if (ok) {
+        form.reset();
+        if (pick) pick.classList.remove('on');
+        msg.className = 'formmsg ok';
+        msg.textContent = '送信しました。内容を確認のうえ、担当者より2営業日以内にご連絡いたします。';
+      } else {
+        msg.className = 'formmsg err';
+        msg.textContent = errText || '通信エラーが発生しました。時間をおいてお試しください。';
       }
-    } catch (err) {}
+      msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
 
     btn.disabled = true;
     var label = btn.textContent;
@@ -467,31 +478,18 @@
     }).then(function (r) {
       return r.json().then(function (j) { return { ok: r.ok, j: j }; });
     }).then(function (res) {
-      if (res.ok && res.j.ok) {
-        form.reset();
-        if (pick) pick.classList.remove('on');
-        msg.className = 'formmsg ok';
-        msg.textContent = '送信しました。内容を確認のうえ、担当者より2営業日以内にご連絡いたします。';
+      if (res.ok && res.j && res.j.ok) {
+        finish(true);
+      } else if (res.j && res.j.error) {
+        /* サーバーが返した検証エラー（入力不備・連続エラーなど）はそのまま表示 */
+        finish(false, res.j.error);
       } else {
-        msg.className = 'formmsg err';
-        msg.textContent = (res.j && res.j.error) || '送信に失敗しました。時間をおいてお試しください。';
+        /* /api/contact が存在しない（GitHub Pages）→ Web3Forms で送信 */
+        sendViaWeb3().then(function (ok) { finish(ok); });
       }
-      msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function () {
-      /* サーバーに届かなかった場合、Web3Forms 側に届いていれば成功として扱う */
-      var wait = w3.p || Promise.resolve();
-      wait.then(function () {
-        if (w3.ok) {
-          form.reset();
-          if (pick) pick.classList.remove('on');
-          msg.className = 'formmsg ok';
-          msg.textContent = '送信しました。内容を確認のうえ、担当者より2営業日以内にご連絡いたします。';
-        } else {
-          msg.className = 'formmsg err';
-          msg.textContent = '通信エラーが発生しました。時間をおいてお試しください。';
-        }
-        msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      });
+      /* ネットワーク不遡→ Web3Forms に切り替え */
+      sendViaWeb3().then(function (ok) { finish(ok); });
     }).finally(function () {
       btn.disabled = false;
       btn.textContent = label;
