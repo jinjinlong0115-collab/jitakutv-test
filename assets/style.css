@@ -1881,3 +1881,9 @@ body.demo-zoomed::before{
   /* 本文側のCTAも同様に */
   .campaign-page.cp-v2 .cp-side .camp-cta { padding: 14px 18px; border-radius: 12px; font-size: 15px; }
 }
+
+/* 言語スイッチ */
+.lang-switch{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#93a1b8}
+.lang-switch a{padding:3px 9px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#c9d3e0;text-decoration:none;line-height:1.4}
+.lang-switch a:hover{border-color:#fff;color:#fff}
+.lang-switch a[aria-current="true"]{background:#fff;color:#13233f;border-color:#fff;font-weight:600}

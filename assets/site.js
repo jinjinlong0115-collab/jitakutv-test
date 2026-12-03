@@ -1,4 +1,25 @@
 
+/* ── 言語別メッセージ ── */
+var I18N = (function () {
+  var lang = (document.documentElement.lang || 'ja').toLowerCase();
+  if (lang === 'zh-hant' || lang === 'zh') return {
+    ok: '已送出。我們將於 2 個工作日內與您聯絡。',
+    sending: '傳送中…',
+    err: '傳送失敗，請稍後再試。'
+  };
+  if (lang === 'en') return {
+    ok: 'Sent. We will get back to you within 2 business days.',
+    sending: 'Sending…',
+    err: 'Failed to send. Please try again later.'
+  };
+  return {
+    ok: '送信しました。内容を確認のうえ、担当者より2営業日以内にご連絡いたします。',
+    sending: '送信中…',
+    err: '通信エラーが発生しました。時間をおいてお試しください。'
+  };
+})();
+
+
 (function () {
   'use strict';
 
@@ -460,17 +481,17 @@
         form.reset();
         if (pick) pick.classList.remove('on');
         msg.className = 'formmsg ok';
-        msg.textContent = '送信しました。内容を確認のうえ、担当者より2営業日以内にご連絡いたします。';
+        msg.textContent = I18N.ok;
       } else {
         msg.className = 'formmsg err';
-        msg.textContent = errText || '通信エラーが発生しました。時間をおいてお試しください。';
+        msg.textContent = errText || I18N.err;
       }
       msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     btn.disabled = true;
     var label = btn.textContent;
-    btn.textContent = '送信中…';
+    btn.textContent = I18N.sending;
     fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
