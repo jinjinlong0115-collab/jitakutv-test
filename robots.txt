@@ -4,4 +4,4 @@ Disallow: /data/
 Disallow: /admin
 Disallow: /*.py$
 Disallow: /*.ps1$
-Sitemap: https://jitakutvhk.pages.dev/sitemap.xml
+Sitemap: https://jitakutvhk.com/sitemap.xml
